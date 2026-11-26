@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Hidden stores</h1>
+        <span id="count" class="count">0</span>
+    </header>
+    <input id="search" type="search" placeholder="Search hidden stores…" />
+    <ul id="list"></ul>
+    <p id="empty" class="empty" hidden>No hidden stores yet. Click the ✕ on any store card.</p>
+    <section id="sync" hidden>
+        <h2>Sync across browsers <span id="sync-badge" class="badge"></span></h2>
+        <div id="sync-off">
+            <p class="muted">Keep your hidden stores in sync on every browser. Free; no account needed.</p>
+            <button id="sync-start">Enable sync</button>
+            <button id="sync-link">I have a code</button>
+            <div id="sync-link-row" hidden>
+                <input id="sync-code-input" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" />
+                <button id="sync-link-ok">Link</button>
+            </div>
+        </div>
+        <div id="sync-on" hidden>
+            <div class="code-row">
+                <code id="sync-code"></code>
+                <button id="sync-reveal">Show</button>
+                <button id="sync-copy">Copy</button>
+            </div>
+            <p class="muted">Enter this code in SeeFood on your other browsers. Keep it private.</p>
+            <p id="sync-status" class="muted"></p>
+            <button id="sync-now">Sync now</button>
+            <button id="sync-unlink" class="danger">Unlink</button>
+        </div>
+        <p id="sync-error" class="error" hidden></p>
+    </section>
+    <footer>
+        <a id="support" href="#" target="_blank" rel="noopener" hidden>☕ Support SeeFood</a>
+        <button id="clear-all" class="danger">Unhide all</button>
+    </footer>
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
+    <script src="sync.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>
