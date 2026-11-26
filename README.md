@@ -15,12 +15,12 @@ The extension isn't distributed through the Chrome Web Store, so you install it 
 **Option A — Clone with Git**
 
 ```bash
-git clone https://github.com/Havoc24k/efood-filter.git
+git clone https://github.com/Havoc24k/seefood.git
 ```
 
 **Option B — Download as ZIP**
 
-On the repository page click **Code → Download ZIP**, then unpack it somewhere you'll keep it (for example `~/extensions/efood-filter`). Chrome reads the extension from this folder, so don't delete or move it later.
+On the repository page click **Code → Download ZIP**, then unpack it somewhere you'll keep it (for example `~/extensions/seefood`). Chrome reads the extension from this folder, so don't delete or move it later.
 
 ### 2. Load it into Chrome
 
