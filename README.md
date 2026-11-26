@@ -1,6 +1,6 @@
 # SeeFood
 
-A small browser extension that hides and filters restaurants on **e-food.gr** and **Wolt** — so the stores you dislike, or that don't meet your standards, stop showing up in the listings.
+A small browser extension that hides and filters restaurants on **e-food.gr** — so the stores you dislike, or that don't meet your standards, stop showing up in the listings.
 
 No account, no tracking, no build step needed to install. Everything is stored locally in your browser. An optional sync code lets you carry your hidden list between devices.
 
@@ -32,11 +32,11 @@ On the repository page click **Code → Download ZIP**, then unpack it somewhere
 
 ### 3. Try it
 
-Open [e-food.gr](https://www.e-food.gr) or [wolt.com](https://wolt.com). Store cards now carry a small **✕** button on their top corner, and the filters panel is docked at the bottom-left of the page.
+Open [e-food.gr](https://www.e-food.gr). Store cards now carry a small **✕** button on their top corner, and the filters panel is docked at the bottom-left of the page.
 
 ### Updating
 
-Pull the latest code (`git pull`) or replace the folder contents, then press the **reload** icon (↻) on the SeeFood card in `chrome://extensions`. Also refresh any open e-food/Wolt tab, because the content script only re-injects on page load.
+Pull the latest code (`git pull`) or replace the folder contents, then press the **reload** icon (↻) on the SeeFood card in `chrome://extensions`. Also refresh any open e-food.gr tab, because the content script only re-injects on page load.
 
 ### Other browsers
 
@@ -61,13 +61,12 @@ The popup (toolbar icon) is the management view:
 
 The bottom-left panel filters every card on the listing page by:
 
-- **Rating** — minimum score (e-food is /5, Wolt is /10).
-- **Reviews** — minimum number of reviews (e-food only, since Wolt doesn't expose it).
+- **Rating** — minimum score, out of 5.
+- **Reviews** — minimum number of reviews.
 - **Delivery fee** — maximum fee. Cards with an unknown fee are kept visible rather than guessed at.
-- **Category** — a single e-food category, when the listing exposes one.
-- **Delivery time** — maximum ETA (Wolt, when shown).
+- **Category** — a single category, when the listing exposes one.
 
-Filters are combined (a card must pass all of them to show) and are saved per site, so e-food and Wolt keep separate preferences. Promo tiles and other cards whose data can't be read are never filtered out.
+Filters are combined (a card must pass all of them to show) and are remembered between visits. Promo tiles and other cards whose data can't be read are never filtered out.
 
 The clearing/hiding and filtering are independent: a hidden store is gone for good; a filtered store just doesn't match your current settings, so loosening a filter brings it back.
 
@@ -86,7 +85,7 @@ If you want to support the work, there's a link in the popup. Nothing in the ext
 ## Privacy
 
 - Hidden stores and filter settings live in `chrome.storage.local` in your own browser.
-- The extension reads the store cards on e-food.gr and Wolt to render its buttons and apply filters. Nothing is sent anywhere unless you explicitly opt into sync.
+- The extension reads the store cards on e-food.gr to render its buttons and apply filters. Nothing is sent anywhere unless you explicitly opt into sync.
 - No analytics, no ads, no third-party scripts.
 
 See [PRIVACY.md](PRIVACY.md) for details.
@@ -116,7 +115,7 @@ Plain HTML/CSS/JS, Manifest V3, no dependencies or build step for Chromium — t
 ```
 content.js    card buttons, store-page button, SPA re-render handling
 filters.js    filter panel and card parsing
-sites.js      per-site adapters (selectors, store keys, text parsing)
+sites.js      the e-food adapter (selectors, store keys, text parsing)
 storage.js    local-first storage, one key per store
 sync.js       opt-in sync via a generated code
 background.js chrome.alarms-driven sync scheduling
